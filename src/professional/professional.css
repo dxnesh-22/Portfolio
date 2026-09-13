@@ -1,0 +1,207 @@
+/* =========================================================================
+   PROFESSIONAL THEME - DESIGN SYSTEM & SCOPED STYLES
+   ========================================================================= */
+
+:root,
+.professional-theme {
+  --bg-primary: #020812;
+  --bg-secondary: #030A14;
+  --bg-surface: #06111D;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A8B3C2;
+  --text-muted: #6F7C8D;
+  --text-light: #D5DCE6;
+  --text-desc: #AEB9C8;
+  --accent-blue: #008CFF;
+  --accent-electric: #00A3FF;
+  --accent-glow: rgba(0, 140, 255, 0.4);
+  --accent-glow-subtle: rgba(0, 163, 255, 0.15);
+  --border-subtle: rgba(0, 157, 255, 0.20);
+  --border-active: rgba(0, 163, 255, 0.60);
+  --glass-surface: rgba(4, 17, 30, 0.65);
+  --glass-hover: rgba(6, 25, 48, 0.82);
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Theme Variables */
+[data-theme='light'],
+.professional-theme[data-theme='light'] {
+  --bg-primary: #081220;
+  --bg-secondary: #0c182a;
+  --bg-surface: #102138;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C4CFDC;
+  --text-muted: #8E9BAE;
+  --text-light: #E2E8F0;
+  --text-desc: #CBD5E1;
+  --accent-blue: #0091FF;
+  --accent-electric: #00B4D8;
+  --accent-glow: rgba(0, 180, 216, 0.35);
+  --border-subtle: rgba(0, 180, 216, 0.28);
+  --border-active: rgba(0, 180, 216, 0.75);
+  --glass-surface: rgba(12, 25, 44, 0.78);
+  --glass-hover: rgba(16, 33, 58, 0.90);
+}
+
+.professional-theme {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  width: 100%;
+}
+
+.professional-theme button {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  color: inherit;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+
+.professional-theme a {
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .professional-theme *,
+  .professional-theme *::before,
+  .professional-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Base App Layout within Professional Theme */
+.professional-theme .app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+}
+
+.professional-theme .portfolio-scroll-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.professional-theme .portfolio-section {
+  width: 100%;
+  scroll-margin-top: 80px;
+}
+
+.professional-theme .home-section {
+  min-height: 100vh;
+}
+
+.professional-theme .about-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.professional-theme .skills-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.professional-theme .projects-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.professional-theme .contact-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Hero Section 100vh Desktop Composition */
+.professional-theme .hero-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 5% 12px 5%;
+}
+
+.professional-theme .hero-main-area {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+
+.professional-theme .hero-bottom-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Switch Portfolio Button in Professional Theme */
+.switch-portfolio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(0, 140, 255, 0.1);
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  color: #38bdf8;
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.switch-portfolio-btn:hover {
+  background: rgba(0, 140, 255, 0.2);
+  border-color: #00a6ff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(0, 140, 255, 0.35);
+  transform: translateX(-2px);
+}
+
+/* Responsive Media Queries */
+@media (max-height: 820px) {
+  .professional-theme .hero-wrapper {
+    height: auto;
+    min-height: calc(100vh - 80px);
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .professional-theme .hero-wrapper {
+    height: auto;
+    min-height: calc(100vh - 80px);
+    padding: 20px 5% 30px 5%;
+  }
+}

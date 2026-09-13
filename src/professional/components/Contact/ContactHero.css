@@ -1,0 +1,104 @@
+.contact-hero-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Eyebrow */
+.contact-eyebrow-wrapper {
+  overflow: hidden;
+  display: inline-flex;
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-electric, #00A3FF);
+  text-shadow: 0 0 12px rgba(0, 163, 255, 0.4);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.contact-eyebrow.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Mask Reveal Heading */
+.contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-mask-line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.12;
+  padding-bottom: 4px;
+}
+
+.contact-heading-text {
+  display: inline-block;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #F5F7FA;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.contact-heading-text.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.contact-heading-text.electric-accent {
+  color: var(--accent-electric, #00A3FF);
+  text-shadow: 0 0 24px rgba(0, 163, 255, 0.35);
+}
+
+/* Description Narrative */
+.contact-description-wrapper {
+  overflow: hidden;
+  max-width: 650px;
+  margin-top: 4px;
+}
+
+.contact-description {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--text-secondary, #AAB5C5);
+  margin: 0;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.85s ease 0.35s;
+}
+
+.contact-description.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .contact-heading-text {
+    font-size: 34px;
+  }
+  .contact-description {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+}

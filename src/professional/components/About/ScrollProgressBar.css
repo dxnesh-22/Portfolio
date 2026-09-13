@@ -1,0 +1,17 @@
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 2.5px;
+  background: transparent;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #008CFF 0%, #00E5FF 100%);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+  transition: width 0.1s ease-out;
+}

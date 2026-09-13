@@ -1,0 +1,186 @@
+.skill-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 26px;
+  background: rgba(5, 18, 32, 0.70);
+  border: 1px solid rgba(0, 157, 255, 0.20);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  opacity: 0;
+  transition: 
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+
+/* Directional Scroll Entrance States */
+.skill-category-card.enter-left {
+  transform: translateX(-35px);
+}
+
+.skill-category-card.enter-up {
+  transform: translateY(35px);
+}
+
+.skill-category-card.enter-right {
+  transform: translateX(35px);
+}
+
+.skill-category-card.card-entered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Card Hover States */
+.skill-category-card:hover {
+  border-color: rgba(0, 163, 255, 0.42);
+  background: rgba(6, 22, 38, 0.82);
+  box-shadow: 0 18px 42px rgba(0, 140, 255, 0.16), inset 0 1px 0 rgba(0, 163, 255, 0.22);
+}
+
+/* Traveling Border Glow */
+.card-border-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 163, 255, 0.18) 40deg,
+    transparent 80deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 8s linear infinite;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Card Header */
+.category-card-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.category-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(0, 163, 255, 0.08);
+  border: 1px solid rgba(0, 163, 255, 0.20);
+  color: var(--accent-electric, #00A3FF);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-category-card:hover .category-icon-box {
+  background: rgba(0, 163, 255, 0.15);
+  border-color: rgba(0, 163, 255, 0.45);
+  box-shadow: 0 0 12px rgba(0, 163, 255, 0.4);
+}
+
+.category-header-icon {
+  filter: drop-shadow(0 0 4px rgba(0, 163, 255, 0.5));
+}
+
+.category-card-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #F5F7FA;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.category-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-electric, #00A3FF);
+  text-shadow: 0 0 14px rgba(0, 163, 255, 0.5);
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.skill-category-card:hover .category-number {
+  transform: translateY(-2px);
+  color: #00E5FF;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+}
+
+/* Skills Tiles Grid inside Card */
+.category-tiles-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .skill-category-card {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+  .category-tiles-container {
+    gap: 6px;
+  }
+}
+
+/* Card Footer */
+.category-card-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 12px;
+}
+
+.category-description {
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .skill-category-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-border-glow {
+    animation: none;
+    display: none;
+  }
+  .skill-category-card:hover .category-number {
+    transform: none !important;
+  }
+}

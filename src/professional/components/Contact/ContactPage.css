@@ -1,0 +1,132 @@
+.contact-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 100px 32px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.contact-container {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Mouse Radial Ambient Light */
+.contact-mouse-ambient {
+  position: absolute;
+  top: -250px;
+  left: -250px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 163, 255, 0.06) 0%, rgba(0, 140, 255, 0.02) 40%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Two-Column Layout */
+.contact-two-column-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  width: 100%;
+}
+
+.contact-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.contact-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Quote Placement: Desktop vs Mobile */
+.quote-desktop-wrapper {
+  display: block;
+  width: 100%;
+}
+
+.quote-mobile-wrapper {
+  display: none;
+  width: 100%;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 1024px) {
+  .contact-two-column-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .quote-desktop-wrapper {
+    display: none;
+  }
+
+  .quote-mobile-wrapper {
+    display: block;
+  }
+
+  .contact-mouse-ambient {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 80px 20px 60px;
+  }
+
+  .contact-left-column {
+    gap: 24px;
+  }
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .contact-mouse-ambient {
+    display: none !important;
+  }
+
+  .contact-eyebrow,
+  .contact-heading-text,
+  .contact-description,
+  .contact-card,
+  .opportunity-item,
+  .opportunity-icon-wrap,
+  .opportunity-text-group,
+  .bottom-quote-card,
+  .quote-text,
+  .quote-author,
+  .contact-form-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .form-submit-btn,
+  .form-submit-btn:hover,
+  .contact-card:hover {
+    transform: none !important;
+  }
+}

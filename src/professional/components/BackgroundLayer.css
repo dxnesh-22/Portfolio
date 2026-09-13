@@ -1,0 +1,195 @@
+.background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.bg-image-wrapper {
+  position: absolute;
+  top: -2%;
+  left: -2%;
+  width: 104%;
+  height: 104%;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-image-asset {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.bg-image-asset.home-bg {
+  background-image: url('/assets/professional/home/home-background.png');
+}
+
+.bg-image-asset.about-bg {
+  background-image: url('/assets/professional/about/about-background.png');
+}
+
+.bg-image-asset.skills-bg {
+  background-image: url('/assets/professional/skills/skills-background.png');
+}
+
+.bg-image-asset.projects-bg {
+  background-image: url('/assets/professional/projects/projects-background.png');
+}
+
+.bg-image-asset.contact-bg {
+  background-image: url('/assets/professional/contact/contact-background.png');
+}
+
+.bg-image-asset.visible {
+  opacity: 1;
+}
+
+/* Atmospheric Multi-stop Gradient Overlay */
+.bg-gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: background 0.5s ease;
+}
+
+.bg-gradient-overlay.home-overlay {
+  background: 
+    linear-gradient(
+      90deg,
+      rgba(2, 8, 18, 0.80) 0%,
+      rgba(2, 8, 18, 0.72) 30%,
+      rgba(2, 8, 18, 0.45) 55%,
+      rgba(2, 8, 18, 0.15) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(2, 8, 18, 0.35) 0%,
+      rgba(2, 8, 18, 0) 25%,
+      rgba(2, 8, 18, 0) 75%,
+      rgba(2, 8, 18, 0.60) 100%
+    );
+}
+
+.bg-gradient-overlay.about-overlay {
+  background: 
+    linear-gradient(
+      180deg,
+      rgba(2, 8, 18, 0.65) 0%,
+      rgba(2, 8, 18, 0.40) 40%,
+      rgba(2, 8, 18, 0.60) 80%,
+      rgba(2, 8, 18, 0.85) 100%
+    );
+}
+
+.bg-gradient-overlay.skills-overlay {
+  background: 
+    linear-gradient(
+      180deg,
+      rgba(2, 8, 18, 0.75) 0%,
+      rgba(2, 8, 18, 0.45) 35%,
+      rgba(2, 8, 18, 0.55) 75%,
+      rgba(2, 8, 18, 0.85) 100%
+    );
+}
+
+.bg-gradient-overlay.projects-overlay {
+  background: 
+    linear-gradient(
+      180deg,
+      rgba(2, 8, 18, 0.70) 0%,
+      rgba(2, 8, 18, 0.40) 35%,
+      rgba(2, 8, 18, 0.55) 75%,
+      rgba(2, 8, 18, 0.85) 100%
+    );
+}
+
+.bg-gradient-overlay.contact-overlay {
+  background: 
+    linear-gradient(
+      180deg,
+      rgba(2, 8, 18, 0.72) 0%,
+      rgba(2, 8, 18, 0.42) 35%,
+      rgba(2, 8, 18, 0.60) 75%,
+      rgba(2, 8, 18, 0.88) 100%
+    );
+}
+
+/* Ambient Pulsing Glow around the Laptop Anchor */
+.laptop-ambient-pulse {
+  position: absolute;
+  right: 18%;
+  top: 38%;
+  width: 520px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 140, 255, 0.28) 0%, rgba(0, 163, 255, 0.08) 45%, rgba(0, 0, 0, 0) 75%);
+  filter: blur(55px);
+  pointer-events: none;
+  animation: pulseLaptopGlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseLaptopGlow {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(1.04);
+  }
+}
+
+/* Ambient Cursor Light Follower */
+.cursor-follower-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  margin-top: -300px;
+  margin-left: -300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 163, 255, 0.07) 0%, rgba(0, 163, 255, 0.02) 40%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.3s ease;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .bg-image-wrapper {
+    transform: none !important;
+  }
+  .laptop-ambient-pulse {
+    animation: none;
+    opacity: 0.14;
+  }
+  .cursor-follower-glow {
+    display: none;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .bg-gradient-overlay.home-overlay,
+  .bg-gradient-overlay.about-overlay,
+  .bg-gradient-overlay.skills-overlay,
+  .bg-gradient-overlay.projects-overlay {
+    background: rgba(2, 8, 18, 0.88);
+  }
+}

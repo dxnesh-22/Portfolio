@@ -1,0 +1,120 @@
+.about-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 36px;
+  width: 100%;
+}
+
+.about-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  padding: 0 16px;
+  transition: transform 0.25s var(--ease-smooth);
+  cursor: default;
+}
+
+.about-stat-item:hover {
+  transform: translateY(-2px);
+}
+
+.about-stat-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 140, 255, 0.08);
+  border: 1px solid rgba(0, 157, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s, border-color 0.25s;
+}
+
+.about-stat-icon-wrapper.cyan-glow {
+  color: #38bdf8;
+}
+
+.about-stat-icon-wrapper.blue-glow {
+  color: var(--accent-electric);
+}
+
+.about-stat-icon-wrapper.gold-glow {
+  color: #fbbf24;
+}
+
+.about-stat-item:hover .about-stat-icon-wrapper {
+  transform: scale(1.08);
+  border-color: var(--accent-electric);
+  box-shadow: 0 0 16px rgba(0, 163, 255, 0.4);
+}
+
+.about-stat-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-stat-num {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  transition: transform 0.25s var(--ease-smooth);
+}
+
+.about-stat-item:hover .about-stat-num {
+  transform: translateY(-2px);
+  color: var(--accent-electric);
+}
+
+.about-stat-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #AAB5C5;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.about-stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Hairline Vertical Dividers */
+.about-stat-divider {
+  width: 1px;
+  height: 48px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: 0 8px;
+  transition: background-color 0.25s ease;
+}
+
+.about-stats-bar:hover .about-stat-divider {
+  background-color: rgba(0, 157, 255, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .about-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 24px;
+  }
+  .about-stat-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-stats-bar {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,71 @@
+.projects-page-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  padding: 28px 5% 80px 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.projects-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* 3-Column Equal-Height Project Grid */
+.projects-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Empty Filter State */
+.projects-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  width: 100%;
+  background: rgba(5, 18, 32, 0.5);
+  border: 1px dashed rgba(0, 157, 255, 0.25);
+  border-radius: 16px;
+  color: #718096;
+  gap: 8px;
+  text-align: center;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #F5F7FA;
+}
+
+.empty-state-subtitle {
+  font-size: 13.5px;
+  color: #AAB5C5;
+}
+
+/* Responsive Grid Rules */
+@media (max-width: 1100px) {
+  .projects-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 720px) {
+  .projects-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

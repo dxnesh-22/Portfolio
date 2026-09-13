@@ -1,0 +1,40 @@
+.build-init-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.25s ease-out;
+}
+
+.build-init-overlay.expanding {
+  opacity: 0;
+}
+
+.build-sweep-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent 0%, #008CFF 50%, #00E5FF 95%, #FFFFFF 100%);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.85);
+  animation: sweepAcross 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sweepAcross {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(320%);
+    opacity: 0.3;
+  }
+}

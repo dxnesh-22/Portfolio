@@ -1,0 +1,214 @@
+.info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.info-card {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition: transform 0.3s var(--ease-smooth), border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 163, 255, 0.60);
+  background-color: rgba(6, 24, 44, 0.85);
+  box-shadow: 0 14px 34px rgba(0, 140, 255, 0.18);
+}
+
+/* Header Inside Each Card */
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.info-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(0, 140, 255, 0.10);
+  border: 1px solid rgba(0, 157, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-electric);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, border-color 0.25s;
+}
+
+.info-card:hover .info-icon-box {
+  transform: translateY(-1px);
+  border-color: var(--accent-electric);
+}
+
+.heart-box .heart-svg {
+  transition: transform 0.25s var(--ease-smooth);
+  color: #f43f5e;
+}
+
+.card-values:hover .heart-svg {
+  transform: scale(1.18);
+}
+
+.info-card-title {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #FFFFFF;
+}
+
+/* Card 1: Goal text */
+.goal-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #AAB5C5;
+}
+
+/* Pills Wrap for Interests & Values */
+.pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interactive-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #CBD5E1;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: all 0.2s var(--ease-smooth);
+  cursor: default;
+  user-select: none;
+}
+
+.interactive-pill:hover {
+  background: rgba(0, 140, 255, 0.15);
+  border-color: var(--accent-electric);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 140, 255, 0.25);
+}
+
+/* Currently List */
+.currently-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.currently-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+.info-cards-grid.visible .currently-item {
+  animation: currentlyItemSlide 0.4s var(--ease-smooth) forwards;
+}
+
+@keyframes currentlyItemSlide {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.currently-ring-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-electric);
+  background: transparent;
+  flex-shrink: 0;
+  margin-top: 4px;
+  box-shadow: 0 0 6px rgba(0, 163, 255, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.info-card:hover .currently-ring-indicator {
+  transform: scale(1.15);
+}
+
+.currently-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #AAB5C5;
+}
+
+/* Directional Staggered Entrance Animations */
+.card-goal {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+}
+
+.card-interests {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-smooth) 0.1s, transform 0.6s var(--ease-smooth) 0.1s;
+}
+
+.card-values {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-smooth) 0.2s, transform 0.6s var(--ease-smooth) 0.2s;
+}
+
+.card-currently {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.6s var(--ease-smooth) 0.3s, transform 0.6s var(--ease-smooth) 0.3s;
+}
+
+.info-cards-grid.visible .card-goal,
+.info-cards-grid.visible .card-interests,
+.info-cards-grid.visible .card-values,
+.info-cards-grid.visible .card-currently {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .card-goal, .card-interests, .card-values, .card-currently {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .currently-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .interactive-pill:hover {
+    transform: none !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .info-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .info-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
